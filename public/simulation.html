@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ka" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Shop Simulation | მევლუდი</title>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Bootstrap 5 Grid Only -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap-grid.min.css" rel="stylesheet">
+    <!-- Local Styles -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/simulation.css">
+</head>
+<body>
+    
+    <!-- E-Commerce Mini-App -->
+    <div class="eco-modal open" id="ecoModal">
+        <div class="eco-nav">
+            <div style="font-weight: 700; font-size: 1.25rem;">Modern E-Shop Simulator</div>
+            <div class="search-wrapper">
+                <input type="text" id="searchInput" class="search-input" placeholder="პროდუქტის ძებნა...">
+            </div>
+            <div class="eco-nav-links">
+                <div class="nav-links-container" id="navLinks">
+                    <a onclick="switchEcoView('home')">Home</a>
+                    <a onclick="switchEcoView('shop')">Shop</a>
+                    <a onclick="switchEcoView('favs')">Favorites (<span id="favCount">0</span>)</a>
+                    <a onclick="switchEcoView('cart')">Cart (<span id="cartCount">0</span>)</a>
+                    <a href="index.html" style="margin-left: 1rem;">Portfolio</a>
+                </div>
+                <button class="hamburger" id="hamburgerBtn">
+                    <span class="hamburger-line"></span>
+                    <span class="hamburger-line"></span>
+                    <span class="hamburger-line"></span>
+                </button>
+            </div>
+        </div>
+
+        <div class="container">
+            <!-- Home View -->
+            <div id="view-home" class="eco-view active">
+                <div style="text-align: center; padding: 4rem 0;">
+                    <h1 style="font-size: 3rem; margin-bottom: 1rem;">Welcome to the Future of Shopping</h1>
+                    <p class="text-muted" style="max-width: 600px; margin: 0 auto 2rem auto;">ეს არის პროდუქტების
+                        მართვის, კალათისა და რჩეულების სრული სიმულაცია, დაწერილი სუფთა JavaScript-ით.</p>
+                    <button class="btn btn-primary" onclick="switchEcoView('shop')">Start Shopping</button>
+                </div>
+            </div>
+
+            <!-- Shop View -->
+            <div id="view-shop" class="eco-view">
+                <h2>Our Products</h2>
+                <p class="text-muted">დაამატეთ კალათაში ან მონიშნეთ რჩეულებში.</p>
+                <div class="eco-grid" id="ecoProductsGrid"></div>
+            </div>
+
+            <!-- Favorites View -->
+            <div id="view-favs" class="eco-view">
+                <h2>Your Favorites</h2>
+                <div class="eco-grid" id="ecoFavsGrid"></div>
+            </div>
+
+            <!-- Cart View -->
+            <div id="view-cart" class="eco-view">
+                <h2>Shopping Cart</h2>
+                <div id="ecoCartItems" style="margin-top: 2rem;"></div>
+                <div
+                    style="margin-top: 2rem; text-align: right; border-top: 1px solid hsl(var(--border)); padding-top: 1.5rem;">
+                    <h3 id="cartTotalText">Total: $0.00</h3>
+                    <button class="btn btn-primary mt-3" onclick="checkout()">Checkout</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications Container -->
+    <div class="toast-container" id="toastContainer"></div>
+    <div id="modalNotification" class="modal-notification" aria-live="polite" aria-atomic="true"></div>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.34/dist/lenis.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="js/simulation.js"></script>
+
+</body>
+
+</html>

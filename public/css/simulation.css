@@ -1,0 +1,202 @@
+/* Simulation-specific styles */
+
+/* Make the simulation the whole page */
+body {
+    overflow: hidden;
+}
+
+.eco-modal {
+    transform: translateY(0);
+    position: relative;
+    height: 100vh;
+}
+
+.eco-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.eco-nav-links {
+    display: flex;
+    align-items: center;
+}
+
+.eco-nav-links a[onclick="closeEcoModal()"] {
+    display: none;
+}
+
+.search-wrapper {
+    position: relative;
+    margin: 0 1.5rem;
+}
+
+.search-input {
+    background-color: hsl(var(--muted) / 0.5);
+    border: 1px solid hsl(var(--border));
+    color: hsl(var(--foreground));
+    border-radius: var(--radius);
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+    width: 250px;
+    transition: all 0.2s;
+}
+
+.search-input:focus {
+    outline: none;
+    border-color: hsl(var(--muted-foreground));
+    background-color: transparent;
+}
+
+.nav-links-container {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.eco-nav-links a {
+    position: relative;
+    color: hsl(var(--foreground));
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.9rem;
+    padding: 0.35rem 0.55rem;
+    border-radius: 0.35rem;
+    transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease;
+    cursor: pointer;
+}
+
+.eco-nav-links a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    background: hsl(var(--primary));
+    transform-origin: left;
+    transform: scaleX(0);
+    transition: transform 0.25s ease;
+    border-radius: 999px;
+}
+
+.eco-nav-links a:hover {
+    background-color: hsl(var(--muted) / 0.35);
+    color: hsl(var(--primary));
+    transform: translateY(-1px);
+}
+
+.eco-nav-links a:hover::after {
+    transform: scaleX(1);
+}
+
+.eco-nav-links a.active-link {
+    background-color: hsl(var(--primary));
+    color: hsl(var(--background));
+}
+
+.hamburger {
+    display: none;
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 0.35rem;
+    border-radius: 0.35rem;
+    margin-left: 0.75rem;
+    transition: background 0.2s ease;
+}
+
+.hamburger:hover {
+    background: hsl(var(--muted) / 0.2);
+}
+
+.hamburger-line {
+    width: 24px;
+    height: 2px;
+    background-color: hsl(var(--foreground));
+    display: block;
+    margin: 4px 0;
+    transition: transform 0.3s ease, opacity 0.25s ease;
+}
+
+.hamburger.open .hamburger-line:nth-child(1) {
+    transform: translateY(6px) rotate(45deg);
+}
+
+.hamburger.open .hamburger-line:nth-child(2) {
+    opacity: 0;
+}
+
+.hamburger.open .hamburger-line:nth-child(3) {
+    transform: translateY(-6px) rotate(-45deg);
+}
+
+@media (max-width: 992px) {
+    .eco-nav {
+        padding: 0.8rem 1rem;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+        position: relative;
+    }
+
+    .eco-nav-links {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .search-wrapper {
+        margin: 0.5rem 0 0;
+    }
+
+    .nav-links-container {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        width: 100%;
+        background-color: hsl(var(--background) / 0.95);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid hsl(var(--border));
+        overflow: hidden;
+        max-height: 0;
+        opacity: 0;
+        padding: 0 1rem;
+        gap: 0.45rem;
+        transition: max-height 0.3s ease, opacity 0.25s ease, padding 0.25s ease;
+        z-index: 100;
+    }
+
+    .nav-links-container.active {
+        max-height: 260px;
+        opacity: 1;
+        padding: 0.8rem 1rem 1rem;
+    }
+
+    .eco-nav-links a {
+        width: 100%;
+        border-radius: 0.35rem;
+        text-align: left;
+        padding: 0.6rem 0.65rem;
+    }
+
+    .hamburger {
+        display: block;
+    }
+
+    .search-wrapper {
+        margin: 0 0.75rem 0 auto;
+    }
+}
+
+@media (max-width: 576px) {
+    .eco-nav {
+        padding: 0.75rem 0.8rem;
+    }
+
+    .search-wrapper {
+        display: none;
+    }
+}
